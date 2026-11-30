@@ -24,7 +24,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Swiggy Party Agent",
+  // Home tab shows "dawat"; other pages can set `title: "Host"` → "Host · dawat".
+  title: { default: "dawat", template: "%s · dawat" },
   description: "Collect your guests' food preferences and let an AI agent plan the party order.",
 };
 

@@ -1,22 +1,36 @@
-import Link from "next/link";
+import { FinalCta } from "@/components/landing/final-cta";
+import { GuestMarquee } from "@/components/landing/guest-marquee";
+import { Hero } from "@/components/landing/hero";
+import { HowItWorks } from "@/components/landing/how-it-works";
+import { MotionProvider } from "@/components/landing/motion-provider";
+import { Safety } from "@/components/landing/safety";
+import { SamplePlan } from "@/components/landing/sample-plan";
+import { SiteFooter } from "@/components/landing/site-footer";
+import { SiteNav } from "@/components/landing/site-nav";
 
-import { BackendStatus } from "@/components/landing/backend-status";
-import { buttonVariants } from "@/components/ui/button";
-
-// Landing page (placeholder). Google sign-in comes here next.
+// Landing page. Sections are added in design order: nav, hero, marquee, how it works,
+// sample plan, safety, final CTA, footer (see design/DESIGN_HANDOFF.md).
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-6 py-16">
-      <h1 className="text-3xl font-semibold tracking-tight">Swiggy Party Agent</h1>
-      <p className="text-muted-foreground">
-        Share one link, collect everyone&apos;s food preferences, and let the agent plan the
-        order.
-      </p>
-      {/* A link styled as a button (this shadcn Button is Base UI and has no asChild). */}
-      <Link href="/host" className={buttonVariants({ className: "w-full sm:w-auto" })}>
-        Host a party
-      </Link>
-      <BackendStatus />
-    </main>
+    <MotionProvider>
+      {/* overflow-x-clip, not overflow-hidden: "hidden" would break the sticky pin in
+          How it works. */}
+      <div className="min-h-screen overflow-x-clip bg-ink text-paper">
+        <main>
+          {/* First screen: nav + hero fill exactly one viewport on desktop, so no scrolling. */}
+          <div className="flex flex-col lg:h-svh">
+            <SiteNav />
+            <Hero />
+          </div>
+          {/* Below the fold: visible once the visitor starts scrolling. */}
+          <GuestMarquee />
+          <HowItWorks />
+          <SamplePlan />
+          <Safety />
+          <FinalCta />
+        </main>
+        <SiteFooter />
+      </div>
+    </MotionProvider>
   );
 }

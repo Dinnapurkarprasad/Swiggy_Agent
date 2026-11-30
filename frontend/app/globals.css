@@ -49,25 +49,60 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Design palette (design/DESIGN_HANDOFF.md). Use as bg-ink, text-paper, border-line, text-brand…
+   "muted" and "accent" from the handoff are named muted-foreground and brand here, because
+   shadcn already uses `muted` and `accent` for other things. */
+@theme {
+  --color-ink: #0f0f0d; /* page background */
+  --color-panel: #161613; /* consoles, chat frame */
+  --color-panel-2: #1e1d1a; /* bubbles */
+  --color-panel-3: #22211d; /* bubbles, dividers */
+  --color-line: #2a2925; /* borders */
+  --color-line-strong: #3a3833; /* outlined buttons */
+  --color-paper: #f4f1ea; /* main text, light cards */
+  --color-subtle: #8e8a80; /* labels */
+  --color-faint: #6b675f; /* timestamps */
+  --color-brand: #fc8019; /* the ONLY accent colour */
+  --color-ok: #7cc4a4; /* success on dark */
+  --color-ok-light: #1f7a4d; /* success on light */
+  --color-warn: #e9c46a; /* warning on dark */
+  --color-warn-light: #8a5a00; /* warning on light */
+  --color-danger: #f08a7e; /* panic, allergies */
+
+  /* Guest marquee: the chip list is rendered twice, so sliding by -50% lands exactly where it
+     started and the loop is seamless. Use as `animate-marquee`. */
+  --animate-marquee: marquee 38s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* The app is dark-only: shadcn's tokens point at the design palette so its components match. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  color-scheme: dark;
+  --background: #0f0f0d;
+  --foreground: #f4f1ea;
+  --card: #161613;
+  --card-foreground: #f4f1ea;
+  --popover: #161613;
+  --popover-foreground: #f4f1ea;
+  --primary: #fc8019;
+  --primary-foreground: #0f0f0d;
+  --secondary: #22211d;
+  --secondary-foreground: #f4f1ea;
+  --muted: #1e1d1a;
+  --muted-foreground: #b4b0a6; /* body text ("muted" in the handoff) */
+  --accent: #22211d;
+  --accent-foreground: #f4f1ea;
+  --destructive: #f08a7e;
+  --border: #2a2925;
+  --input: #3a3833;
+  --ring: #fc8019;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
