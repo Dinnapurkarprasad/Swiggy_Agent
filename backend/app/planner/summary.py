@@ -6,8 +6,8 @@ by the agent's aggregate_responses node later.
 
 from collections import Counter
 from collections.abc import Sequence
+from typing import Protocol
 
-from app.models import GuestResponse
 from app.models.enums import (
     Allergy,
     Beverage,
@@ -22,7 +22,34 @@ from app.schemas.party import PartySummary
 TOP_CUISINES = 5
 
 
-def summarize(responses: Sequence[GuestResponse]) -> PartySummary:
+class GuestAnswers(Protocol):
+    """What summarize() reads. Both GuestResponse rows and the agent's GuestProfile fit."""
+
+    @property
+    def food_type(self) -> str: ...
+    @property
+    def spice(self) -> str: ...
+    @property
+    def plus_ones(self) -> int: ...
+    @property
+    def kids(self) -> bool: ...
+    @property
+    def restrictions(self) -> Sequence[str]: ...
+    @property
+    def allergies(self) -> Sequence[str]: ...
+    @property
+    def other_allergy(self) -> str | None: ...
+    @property
+    def cuisines(self) -> Sequence[str]: ...
+    @property
+    def beverage(self) -> str | None: ...
+    @property
+    def hunger(self) -> str | None: ...
+    @property
+    def dessert(self) -> bool | None: ...
+
+
+def summarize(responses: Sequence[GuestAnswers]) -> PartySummary:
     food_types: Counter[FoodType] = Counter()
     restrictions: Counter[Restriction] = Counter()
     allergies: Counter[Allergy] = Counter()

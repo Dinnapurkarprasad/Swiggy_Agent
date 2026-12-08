@@ -42,6 +42,7 @@ class Settings(BaseSettings):
 
     # LLM
     llm_provider: LLMProvider = LLMProvider.GEMINI
+    llm_model: str = "gemini-2.5-flash"
     google_api_key: SecretStr | None = None
 
 
