@@ -94,3 +94,4 @@ class SwiggyMode(StrEnum):
 
 class LLMProvider(StrEnum):
     GEMINI = "gemini"
+    OFFLINE = "offline"  # no LLM: simple rules pick dishes (local demos, no API key)

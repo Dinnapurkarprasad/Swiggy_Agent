@@ -29,6 +29,9 @@ class Settings(BaseSettings):
     # Signs our own login cookie. Changing it logs every host out.
     session_secret: SecretStr | None = None
     session_days: int = 7
+    # Local only: adds a "Continue as demo host" sign-in that skips Google. Refused unless
+    # APP_ENV=local, so it can't be switched on in a deployed app by accident.
+    dev_login_enabled: bool = False
 
     # Swiggy
     swiggy_mode: SwiggyMode = SwiggyMode.MOCK
@@ -44,6 +47,10 @@ class Settings(BaseSettings):
     llm_provider: LLMProvider = LLMProvider.GEMINI
     llm_model: str = "gemini-2.5-flash"
     google_api_key: SecretStr | None = None
+
+    @property
+    def dev_login_allowed(self) -> bool:
+        return self.dev_login_enabled and self.app_env == "local"
 
 
 @lru_cache
