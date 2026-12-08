@@ -110,3 +110,22 @@ export type GuestResponseCreated = {
   party_id: string;
   name: string;
 };
+
+// A full response as the host sees it (GuestResponseOut). Never shown to other guests.
+export type GuestResponseOut = {
+  id: string;
+  name: string;
+  food_type: FoodType;
+  spice: SpiceLevel;
+  plus_ones: number;
+  kids: boolean;
+  restrictions: Restriction[];
+  allergies: Allergy[];
+  other_allergy: string | null;
+  cuisines: Cuisine[];
+  fav_dish: string | null;
+  beverage: Beverage | null;
+  hunger: HungerLevel | null;
+  dessert: boolean | null;
+  created_at: string;
+};

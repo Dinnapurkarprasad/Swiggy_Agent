@@ -152,7 +152,7 @@ npm run dev
 npm run lint && npm run build
 ```
 
-Env vars include `SWIGGY_MODE`, `DATABASE_URL`, `LLM_PROVIDER`, `GOOGLE_API_KEY`, `TOKEN_ENCRYPTION_KEY`, `GOOGLE_OAUTH_CLIENT_ID`, `SESSION_SECRET`, and the Swiggy OAuth client settings. Keep a `.env.example` in sync, and never commit `.env`.
+Env vars include `SWIGGY_MODE`, `DATABASE_URL`, `LLM_PROVIDER` (`gemini` or `offline`, which needs no LLM key), `GOOGLE_API_KEY`, `TOKEN_ENCRYPTION_KEY`, `GOOGLE_OAUTH_CLIENT_ID`, `SESSION_SECRET`, `DEV_LOGIN_ENABLED` (local demo sign-in, ignored unless `APP_ENV=local`), and the Swiggy OAuth client settings. The frontend needs only `BACKEND_URL`. Keep a `.env.example` in sync, and never commit `.env`.
 
 ## 8. Coding conventions
 
