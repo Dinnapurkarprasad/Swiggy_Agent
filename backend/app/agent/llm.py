@@ -38,9 +38,16 @@ class LangChainPlanGenerator:
 
 def get_plan_generator(settings: Settings | None = None) -> PlanGenerator:
     settings = settings or get_settings()
+    if settings.llm_provider is LLMProvider.OFFLINE:
+        from app.agent.offline_planner import OfflinePlanGenerator
+
+        return OfflinePlanGenerator()
     if settings.llm_provider is LLMProvider.GEMINI:
         if settings.google_api_key is None:
-            raise RuntimeError("GOOGLE_API_KEY is not set")
+            raise RuntimeError(
+                "GOOGLE_API_KEY is not set. Add it to backend/.env, or set "
+                "LLM_PROVIDER=offline to try the agent without an LLM."
+            )
         # Imported here so tests and the API start without the Gemini package configured.
         from langchain_google_genai import ChatGoogleGenerativeAI
 

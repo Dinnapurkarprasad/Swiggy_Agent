@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.agent import get_agent_runner
 from app.api.router import api_router
 from app.config import get_settings
 from app.log import configure_logging, get_logger
@@ -17,6 +18,8 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     configure_logging(settings.log_level)
     log.info("startup", extra={"status": f"env={settings.app_env} swiggy={settings.swiggy_mode}"})
     yield
+    # Stop background agent runs cleanly (their state is in the checkpointer).
+    await get_agent_runner().shutdown()
 
 
 def create_app() -> FastAPI:

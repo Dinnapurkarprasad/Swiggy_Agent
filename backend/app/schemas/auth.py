@@ -16,3 +16,16 @@ class UserOut(BaseModel):
     id: uuid.UUID
     email: str
     name: str | None
+
+
+class DevLogin(BaseModel):
+    """Local demo sign-in (DEV_LOGIN_ENABLED=true and APP_ENV=local only)."""
+
+    name: str = Field(default="Demo host", min_length=1, max_length=100)
+
+
+class AuthConfig(BaseModel):
+    """Public sign-in settings the frontend needs to draw the sign-in screen."""
+
+    google_client_id: str | None  # public value, safe to send to the browser
+    dev_login: bool
